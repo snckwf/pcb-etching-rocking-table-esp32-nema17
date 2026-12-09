@@ -1,0 +1,112 @@
+ELENCO FILI — basetta millefori 7x5cm (24 colonne A..X, 18 righe, passo 2.54mm)
+==============================================================================
+
+SIGLA DEI FORI: lettera di colonna + numero di riga, es. H2 = colonna H,
+riga 2. Colonne A..X da SINISTRA, righe 1..18 dall'ALTO. Basetta tenuta
+in orizzontale (lato lungo 70mm in orizzontale), vista dal lato componenti.
+
+SULLA BASETTA CI SONO SOLO ESP32 e A4988, su zoccoli femmina.
+Lo step-down LM2596 sta FUORI, nel suo alloggiamento nella scatola:
+  J11 = i 2 fili che portano i 12V al LM2596 (IN+ / IN-)
+  J12 = i 2 fili che riportano i 5V dal LM2596 (OUT+ / OUT-)
+Il FUSIBILE non sta sulla basetta: portafusibile volante 5x20 sul cavo
+12V, fra l'alimentatore e il jack (vedi guida di cablaggio).
+
+I DUE BUS sono spezzoni di filo ISOLATO stesi sulla basetta, con
+l'isolante tolto solo nei punti di presa:
+   bus 3V3  da C1   a V1  
+   bus 3V3  da C1   a C16 
+   bus 3V3  da O1   a O17 
+   bus GND  da A18  a U18 
+   bus GND  da A2   a A18 
+   bus GND  da P1   a P18 
+
+FORI DI FISSAGGIO: allarga a Ø3 i 4 fori B2, W2, B17, W17.
+
+ORDINE DI SALDATURA consigliato: prima gli zoccoli, poi le 5 resistenze,
+poi i due bus, poi i fili di alimentazione (GND, 3V3, 5V, VMOT), infine i
+segnali. Cosi' puoi provare l'alimentazione PRIMA di avere i segnali in mezzo.
+L'ESP32 e l'A4988 si infilano negli zoccoli SOLO ALLA FINE.
+
+n.   net           da                         a                          passi
+------------------------------------------------------------------------------
+1    GND           J2.GND (X5)                BUS GND (P5)               8
+2    GND           J6.GND (W5)                BUS GND (P5)               7
+3    GND           J7.GND (W8)                BUS GND (P8)               7
+4    GND           J5.GND (V5)                BUS GND (P5)               6
+5    GND           J8.GND (V8)                BUS GND (P8)               6
+6    GND           U2.GND_B6 (W15)            BUS GND (U18)              5
+7    GND           U2.MS3 (U10)               BUS GND (P10)              5
+8    GND           U1.GND_S (D15)             BUS GND (D18)              3
+9    GND           U1.GND_N (N15)             BUS GND (P15)              2
+10   GND           J11.GND (R16)              BUS GND (R18)              2
+11   GND           J10.GND (T16)              BUS GND (T18)              2
+12   GND           U2.GND_B0 (Q15)            BUS GND (P15)              1
+13   GND           J12.GND (Q17)              BUS GND (Q18)              1
+14   GND           C1.GND (V18)               BUS GND (U18)              1
+15   GND           J1.GND (B5)                BUS GND (A5)               1
+16   GND           J3.M (B10)                 BUS GND (A10)              1
+17   GND           J4.K (B13)                 BUS GND (A13)              1
+18   3V3           U2.MS1 (W10)               BUS 3V3 (O10)              8
+19   3V3           U2.MS2 (V10)               BUS 3V3 (O10)              7
+20   3V3           U2.RESET (T10)             BUS 3V3 (O10)              5
+21   3V3           J2.VCC (X4)                BUS 3V3 (V1)               5
+22   3V3           U2.SLEEP (S10)             BUS 3V3 (O10)              4
+23   3V3           U2.VDD (R15)               BUS 3V3 (O15)              3
+24   3V3           R1.3V3 (F3)                BUS 3V3 (F1)               2
+25   3V3           R2.3V3 (H3)                BUS 3V3 (H1)               2
+26   3V3           R3.3V3 (J3)                BUS 3V3 (J1)               2
+27   3V3           R4.3V3 (L3)                BUS 3V3 (L1)               2
+28   3V3           U1.3V3 (D16)               BUS 3V3 (C16)              1
+29   3V3           J1.VCC (B4)                BUS 3V3 (C4)               1
+30   5V            J12.P5 (Q16)               J8.P5 (V7)                 14
+31   5V            U1.VIN (N16)               J12.P5 (Q16)               3
+32   VMOT          U2.VMOT (X15)              C1.VMOT (V16)              3
+33   VMOT          J10.P12 (U16)              J11.P12 (S16)              2
+34   VMOT          C1.VMOT (V16)              J10.P12 (U16)              1
+35   BUZZER        U1.D18 (D8)                J3.P (B9)                  3
+36   DIR           U1.D26 (N10)               U2.DIR (Q10)               3
+37   ENC_CLK       U1.D32 (N7)                J2.CLK (X6)                11
+38   ENC_DT        U1.D33 (N8)                J2.DT (X7)                 11
+39   ENC_SW        U1.D35 (N6)                J2.SW (X8)                 12
+40   ENC_SW        U1.D35 (N6)                R1.SIG (F6)                8
+41   EN_DRV        U1.D27 (N11)               U2.ENABLE (X10)            11
+42   FINECORSA_DX  U1.VN (N4)                 J7.SIG (W7)                12
+43   FINECORSA_DX  U1.VN (N4)                 R4.SIG (L6)                4
+44   FINECORSA_SX  U1.VP (N3)                 J6.SIG (W4)                10
+45   FINECORSA_SX  U1.VP (N3)                 R3.SIG (J6)                7
+46   I2C_SCL       U1.D22 (D3)                J1.SCL (B7)                6
+47   I2C_SDA       U1.D21 (D6)                J1.SDA (B6)                2
+48   LED_ANODO     R5.ANODO (F15)             J4.A (B12)                 7
+49   LED_STATO     U1.D2 (D13)                R5.GPIO (F12)              3
+50   MOTORE_1A     U2.1A (T15)                J9.1A (S17)                3
+51   MOTORE_1B     U2.1B (S15)                J9.1B (R17)                3
+52   MOTORE_2A     U2.2A (U15)                J9.2A (T17)                3
+53   MOTORE_2B     U2.2B (V15)                J9.2B (U17)                3
+54   STEP          U1.D25 (N9)                U2.STEP (R10)              5
+55   STOP_EMG      U1.D34 (N5)                J5.SIG (V4)                9
+56   STOP_EMG      U1.D34 (N5)                R2.SIG (H6)                7
+
+Totale 56 fili, lunghezza complessiva circa 68 cm di filo.
+
+LEGENDA SIGLE
+  C1   condensatore
+  J1   OLED
+  J2   encoder
+  J3   buzzer
+  J4   LED stato
+  J5   stop emerg.
+  J6   finecorsa SX
+  J7   finecorsa DX
+  J8   ventola
+  J9   motore
+  J10  12V in
+  J11  12V -> LM2596
+  J12  5V <- LM2596
+  R1   pull-up ENC_SW
+  R2   pull-up STOP
+  R3   pull-up FC SX
+  R4   pull-up FC DX
+  R5   serie LED
+  U1   ESP32
+  U2   A4988
