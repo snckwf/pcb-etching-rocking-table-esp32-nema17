@@ -7,7 +7,7 @@
 
 ![Rocking table for PCB etching](images/cover.png)
 
-> 🚧 **Work in progress.** Mechanics, electronics box, perfboard layout, full schematic and firmware are done and checked on the drawings; the main parts are printed and assembly has started. The firmware compiles but has not been uploaded to the board yet and the table has not etched its first PCB. Images are renders. Photos, a video and the fixes found on the bench will follow.
+> Mechanics, electronics box, perfboard layout, full schematic and firmware are done and checked on the drawings; the main parts are printed and assembly has started. The firmware compiles but has not been uploaded to the board yet and the table has not etched its first PCB. Images are renders. Photos, a video and the fixes found on the bench will follow.
 
 Etching PCBs at home (ferric chloride, or hydrogen peroxide + hydrochloric acid) is faster and more even if the tray is **rocked all the time**. Doing it by hand for 10–20 minutes is boring and not repeatable, so I designed a **motorized rocking table, fully 3D printed**: a **NEMA17** stepper tilts the table back and forth in direct drive, an **ESP32** handles speed, angle and duration, and you control it from an **OLED display + rotary encoder** or from a **web page** on your phone.
 
