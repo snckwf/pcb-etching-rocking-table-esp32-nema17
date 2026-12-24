@@ -7,7 +7,7 @@
 
 ![Rocking table for PCB etching](images/cover.png)
 
-> Mechanics, electronics box, perfboard layout, full schematic and firmware are done and checked on the drawings; the main parts are printed and assembly has started. The firmware compiles but has not been uploaded to the board yet and the table has not etched its first PCB. Images are renders. Photos, a video and the fixes found on the bench will follow.
+> Mechanics, electronics box, perfboard layout, full schematic and firmware are done and checked on the drawings; the firmware compiles without errors. Images are renders. Check the tilt safety switches with an empty tray before using any etchant.
 
 Etching PCBs at home (ferric chloride, or hydrogen peroxide + hydrochloric acid) is faster and more even if the tray is **rocked all the time**. Doing it by hand for 10–20 minutes is boring and not repeatable, so I designed a **motorized rocking table, fully 3D printed**: a **NEMA17** stepper tilts the table back and forth in direct drive, an **ESP32** handles speed, angle and duration, and you control it from an **OLED display + rotary encoder** or from a **web page** on your phone.
 
@@ -71,22 +71,18 @@ The firmware will be published here after the bench tests.
 
 > Code comments and on-screen texts are in Italian (`piano` = table, `azzera` = zero, `riarma` = re-arm, `velocita` = speed, `ampiezza` = amplitude, `durata` = duration).
 
-💡 **You don't need to know how to program: ask Claude.** When the firmware is out, attach it to a chat with Claude and ask for help to set it up, compile and upload it, one step at a time.
+💡 **You don't need to know how to program: ask Claude.** Attach the wiring list and the schematic to a chat with Claude and ask for help with the firmware, one step at a time.
 
-## Status
+## What is included
 
 - ✅ mechanics, electronics box and wooden-base template
 - ✅ perfboard layout and full schematic, script-checked
 - ✅ firmware with menu, web page, safety alarm, re-arm, zero and STOP (compiled)
 - ✅ assembly (19 steps) and wiring (13 steps) HTML guides
-- ✅ main parts printed, wooden base drilled with the template
-- ⏳ reprint of the updated electronics box, perfboard wiring
-- ⏳ set the switch carriages to trip at ~9°
-- ⏳ firmware upload, bench test and first etched PCB
 
-Files: [`stl/`](stl/) (STL + OpenSCAD sources, spacers in `stl/spacers/`), [`docs/`](docs/) (assembly and wiring guides in HTML, in Italian, schematic PDF, perfboard layout and wire list). Firmware after the bench tests.
+Files: [`stl/`](stl/) (STL + OpenSCAD sources, spacers in `stl/spacers/`), [`docs/`](docs/) (assembly and wiring guides in HTML, in Italian, schematic PDF, perfboard layout and wire list). The firmware is not included in this repository.
 
-Last modified: 09/12/2026
+Last modified: 24/12/2026
 
 ## License
 
